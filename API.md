@@ -9,7 +9,7 @@
 | メソッド | 内容 |
 |---|---|
 | `parse($exifData)` | `Exif\0\0` で始まるデータを読む。ヘッダが違うと例外 |
-| `build()` | `IFDs` から `Exif\0\0` で始まるデータを作って返す。書き出せないものがあると例外 ([[設計|Design]] の「既知の制限」) |
+| `build()` | `IFDs` から `Exif\0\0` で始まるデータを作って返す。書き出せないものがあると例外 ([設計](https://github.com/yoya/IO_Exif/wiki/Design) の「既知の制限」) |
 | `dump($opts = array())` | IFD とタグを表示する。`$opts['name']` でタグ名を付ける |
 | `addIFDRemoveList($ifdName)` | `build()` で書き出さない IFD を足す (`'GPSInfo'` など) |
 
@@ -45,7 +45,7 @@
 | `type` | 型の番号 (1〜12) |
 | `count` | 個数 |
 | `offset` | 値の位置 (TIFF ヘッダから)、または IFD へのポインタ。無ければ `null` |
-| `data` | 値 ([[設計|Design]] の「IO_Exif_Tag」) |
+| `data` | 値 ([設計](https://github.com/yoya/IO_Exif/wiki/Design) の「IO_Exif_Tag」) |
 
 | メソッド | 内容 |
 |---|---|
