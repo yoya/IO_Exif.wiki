@@ -42,6 +42,7 @@ JPEG ファイルはそのまま渡せません。APP1 の中身を切り出し�
 | [設計](https://github.com/yoya/IO_Exif/wiki/Design) | クラスの構成、IFD とタグの持ち方、parse / build の流れ、位置の基準、既知の制限 |
 | [利用方](https://github.com/yoya/IO_Exif/wiki/Usage) | exifdump.php、値を読む・JPEG から読む・書き換えて書き出す・サムネイルを取り出すコード例 |
 | [機能](https://github.com/yoya/IO_Exif/wiki/API) | クラスごとのプロパティとメソッドの一覧 |
+| [Exif 形式](https://github.com/yoya/IO_Exif/wiki/Format) | Exif の構造の解説 (入門から実務まで、図付き) |
 
 # テスト
 

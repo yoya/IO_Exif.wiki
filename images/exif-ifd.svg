@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" width="780" height="420" font-family="sans-serif" font-size="12">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  </defs>
+  <rect width="780" height="420" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">TIFF ヘッダ、IFD、12 バイトのエントリ</text>
+  <text x="20" y="46" fill="#666" font-size="11">photo.exif (II = リトルエンディアン)。上段の数字は TIFF ヘッダからの位置</text>
+  <!-- header -->
+  <g stroke="#333">
+    <rect x="20" y="58" width="80" height="40" fill="#fff6cc"/>
+    <rect x="100" y="58" width="80" height="40" fill="#fff6cc"/>
+    <rect x="180" y="58" width="160" height="40" fill="#fff6cc"/>
+    <rect x="340" y="58" width="80" height="40" fill="#e2f2ff"/>
+    <rect x="420" y="58" width="190" height="40" fill="#e2f2ff"/>
+    <rect x="610" y="58" width="60" height="40" fill="#e2f2ff" stroke-dasharray="4 3"/>
+    <rect x="670" y="58" width="90" height="40" fill="#e2f2ff"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="60" y="75">バイト順</text><text x="60" y="91" font-family="monospace">49 49</text>
+    <text x="140" y="75">42</text><text x="140" y="91" font-family="monospace">2a 00</text>
+    <text x="260" y="75">最初の IFD の位置</text><text x="260" y="91" font-family="monospace">08 00 00 00</text>
+    <text x="380" y="75">個数</text><text x="380" y="91" font-family="monospace">09 00</text>
+    <text x="515" y="75">エントリ 1</text><text x="515" y="91">(12 バイト)</text>
+    <text x="640" y="83">…</text>
+    <text x="715" y="75">次の IFD</text><text x="715" y="91" font-family="monospace">56 01 00 00</text>
+  </g>
+  <g fill="#666" font-size="11" text-anchor="middle">
+    <text x="20" y="114">0</text><text x="100" y="114">2</text><text x="180" y="114">4</text><text x="340" y="114">8</text><text x="420" y="114">10</text><text x="670" y="114">118</text><text x="760" y="114">122</text>
+  </g>
+  <text x="20" y="382" fill="#666" font-size="11">IFD0 = 2 + 12 × 9 + 4 = 114 バイト。次の IFD は 0x156 = 342 (IFD1)。無ければ 0</text>
+  <!-- entry detail -->
+  <path d="M420,98 L60,168" stroke="#999" fill="none"/>
+  <path d="M610,98 L740,168" stroke="#999" fill="none"/>
+  <g stroke="#333">
+    <rect x="60" y="168" width="120" height="44" fill="#cfe3ff"/>
+    <rect x="180" y="168" width="120" height="44" fill="#d6f0d0"/>
+    <rect x="300" y="168" width="200" height="44" fill="#eadcff"/>
+    <rect x="500" y="168" width="240" height="44" fill="#ffe2b8"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="120" y="186">タグ番号</text><text x="120" y="203">2 バイト</text>
+    <text x="240" y="186">型</text><text x="240" y="203">2 バイト</text>
+    <text x="400" y="186">個数</text><text x="400" y="203">4 バイト</text>
+    <text x="620" y="186">値、または値の位置</text><text x="620" y="203">4 バイト</text>
+  </g>
+  <g fill="#666" font-size="11" text-anchor="middle">
+    <text x="60" y="228">0</text><text x="180" y="228">2</text><text x="300" y="228">4</text><text x="500" y="228">8</text><text x="740" y="228">12</text>
+  </g>
+  <!-- examples -->
+  <g font-size="12" fill="#333">
+    <text x="20" y="262" font-weight="bold" fill="#222">値が 4 バイトに収まるとき: 値をそのまま入れる (左詰め)</text>
+    <text x="40" y="284" font-family="monospace">12 01 | 03 00 | 01 00 00 00 | 06 00 00 00</text>
+    <text x="400" y="284">Orientation (0x0112), SHORT, 1 個, 値 6</text>
+    <text x="20" y="318" font-weight="bold" fill="#222">収まらないとき: 値の位置 (TIFF ヘッダから) を入れる</text>
+    <text x="40" y="340" font-family="monospace">0f 01 | 02 00 | 08 00 00 00 | 7a 00 00 00</text>
+    <text x="400" y="340">Make (0x010F), ASCII, 8 個, 位置 0x7a = 122</text>
+    <text x="40" y="362" font-family="monospace">122: 45 78 61 6d 70 6c 65 00</text>
+    <text x="400" y="362">"Example" と終わりの NUL</text>
+  </g>
+  <path d="M352,346 C352,352 300,352 260,354" stroke="#c46a00" fill="none" stroke-width="1.3" marker-end="url(#a)"/>
+  <text x="20" y="400" fill="#666" font-size="11">値の大きさ = 型の大きさ × 個数。SHORT・LONG などの数もヘッダのバイト順 (II / MM) に従う</text>
+</svg>

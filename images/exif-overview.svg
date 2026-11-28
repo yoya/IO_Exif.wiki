@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" font-family="sans-serif" font-size="12">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  </defs>
+  <rect width="780" height="400" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">JPEG の中の Exif の全体像 (photo.jpg の APP1)</text>
+  <!-- JPEG row -->
+  <g stroke="#333" stroke-width="1">
+    <rect x="20" y="44" width="50" height="34" fill="#d6f0d0"/>
+    <rect x="70" y="44" width="60" height="34" fill="#eadcff"/>
+    <rect x="130" y="44" width="420" height="34" fill="#ffe2b8"/>
+    <rect x="550" y="44" width="150" height="34" fill="#e8e8e8"/>
+    <rect x="700" y="44" width="50" height="34" fill="#d6f0d0"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="45" y="66">SOI</text><text x="100" y="66">APP0</text>
+    <text x="340" y="66">APP1 (長さ 604)</text>
+    <text x="625" y="66">DQT, SOF0, … SOS</text><text x="725" y="66">EOI</text>
+  </g>
+  <path d="M130,78 L20,104" stroke="#999" fill="none"/>
+  <path d="M550,78 L760,104" stroke="#999" fill="none"/>
+  <!-- APP1 content -->
+  <rect x="20" y="104" width="740" height="230" fill="#fffaf0" stroke="#c46a00" stroke-dasharray="4 3"/>
+  <g stroke="#333" stroke-width="1">
+    <rect x="30" y="116" width="90" height="40" fill="#cfe3ff"/>
+    <rect x="120" y="116" width="90" height="40" fill="#fff6cc"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="75" y="133">Exif\0\0</text><text x="75" y="149" font-size="11">識別子 6 バイト</text>
+    <text x="165" y="133">TIFF ヘッダ</text><text x="165" y="149" font-family="monospace" font-size="11">II 2A 00 …</text>
+  </g>
+  <!-- IFDs -->
+  <g stroke="#333" stroke-width="1">
+    <rect x="230" y="116" width="110" height="40" fill="#e2f2ff"/>
+    <rect x="350" y="116" width="110" height="40" fill="#e2f2ff"/>
+    <rect x="470" y="116" width="110" height="40" fill="#e2f2ff"/>
+    <rect x="590" y="116" width="80" height="40" fill="#eadcff"/>
+    <rect x="680" y="116" width="70" height="40" fill="#e8e8e8"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="285" y="133">IFD0 (0th)</text><text x="285" y="149" font-size="11">主画像の情報</text>
+    <text x="405" y="133">Exif IFD</text><text x="405" y="149" font-size="11">撮影の情報</text>
+    <text x="525" y="133">GPS IFD</text><text x="525" y="149" font-size="11">位置の情報</text>
+    <text x="630" y="133">IFD1 (1st)</text><text x="630" y="149" font-size="11">サムネイル</text>
+    <text x="715" y="133">JPEG</text><text x="715" y="149" font-size="11">サムネイル</text>
+  </g>
+  <g fill="#666" font-size="11" text-anchor="middle">
+    <text x="120" y="170">0</text><text x="230" y="170">8</text><text x="350" y="170">154</text><text x="470" y="170">228</text><text x="590" y="170">342</text><text x="680" y="170">436</text>
+  </g>
+  <!-- arrows -->
+  <path d="M165,156 C165,196 285,196 285,158" fill="none" stroke="#2f7d2a" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M300,156 C300,216 405,216 405,158" fill="none" stroke="#c46a00" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M320,156 C320,246 525,246 525,158" fill="none" stroke="#c46a00" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M335,156 C335,276 630,276 630,158" fill="none" stroke="#2a5db0" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M640,156 C640,196 715,196 715,158" fill="none" stroke="#7a3db0" stroke-width="1.5" marker-end="url(#a)"/>
+  <g font-size="11">
+    <text x="176" y="206" fill="#2f7d2a">最初の IFD の位置</text>
+    <text x="410" y="206" fill="#c46a00">タグ 0x8769</text>
+    <text x="532" y="200" fill="#c46a00">タグ 0x8825</text>
+    <text x="482" y="290" fill="#2a5db0" text-anchor="middle">IFD0 の末尾の「次の IFD の位置」</text>
+    <text x="678" y="214" fill="#7a3db0" text-anchor="middle">タグ 0x0201, 0x0202</text>
+  </g>
+  <g font-size="12" fill="#333">
+    <text x="30" y="318">数字は TIFF ヘッダの先頭 (II の位置) からのバイト位置。Exif の中の位置はすべてこの基準で書く</text>
+  </g>
+  <g font-size="12" fill="#333">
+    <text x="20" y="358">IFD の中のタグが別の IFD の位置を持ち、木の形にたどる。Exif IFD の中のタグ 0xA005 は、さらに</text>
+    <text x="20" y="378">Interoperability IFD を指す (この例には無い)。IFD とタグの値の並び順は決まっていない</text>
+  </g>
+</svg>
