@@ -309,7 +309,7 @@ Exif を読み書きするプログラムでは、次の点に気を付けます
 | `exiftool -gps:all= file.jpg` | GPS のタグを消す |
 | `exiftool -b -ThumbnailImage file.jpg > thumb.jpg` | サムネイルを取り出す |
 | `jpegtran -copy none file.jpg > out.jpg` | 画質を変えずに Exif を含むメタデータを消す |
-| `php sample/exifdump.php -n -f file.exif` | IO_Exif で IFD とタグを出す (`Exif\0\0` から始まるデータを渡す) |
+| `php sample/exifdump.php -n -f file.exif` | IO_Exif で IFD とタグを出す (`Exif\0\0` から始まるデータを渡す。`-h` で 16 進付き) |
 
 ## IO_Exif でどこまで読めるか
 

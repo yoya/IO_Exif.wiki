@@ -10,7 +10,7 @@
 |---|---|
 | `parse($exifData)` | `Exif\0\0` で始まるデータを読む。ヘッダが違うと例外 |
 | `build()` | `IFDs` から `Exif\0\0` で始まるデータを作って返す。書き出せないものがあると例外 ([設計](https://github.com/yoya/IO_Exif/wiki/Design) の「既知の制限」) |
-| `dump($opts = array())` | IFD とタグを表示する。`$opts['name']` でタグ名を付ける |
+| `dump($opts = array())` | IFD とタグを表示する。`$opts['name']` でタグ名を付ける。`$opts['hexdump']` で、ヘッダの行とその 14 バイト、各 IFD (個数・エントリ・次の IFD の位置)、各タグのエントリ (12 バイト) と IFD の外の値を 16 進ダンプで添える |
 | `addIFDRemoveList($ifdName)` | `build()` で書き出さない IFD を足す (`'GPSInfo'` など) |
 
 | プロパティ | 内容 |
@@ -21,6 +21,13 @@
 | `IFDRemoveList` | `addIFDRemoveList()` で足した IFD 名 → `true` |
 | `IO_Exif::IFD_OFFSET_BASE` | 6 (`Exif\0\0` の長さ) |
 
+## サンプル
+
+| ファイル | 内容 |
+|---|---|
+| `sample/exifdump.php -f <file> [-n] [-h] [-v]` | `dump()` の出力。`-n` でタグ名、`-h` で 16 進ダンプ。`-v` は受け付けるが出力は変わらない |
+| `sample/exifrebuild.php -f <file> > <out>` | parse して `build()` した結果を書き出す。`-f -` で標準入力。例外はメッセージを標準エラーに出して終了コード 1 |
+
 ## IO_Exif_IFD
 
 | プロパティ | 内容 |
@@ -29,10 +36,11 @@
 | `baseOffset` / `baseSize` | IFD 本体の位置 (データの先頭から) と大きさ |
 | `extendOffset` / `extendSize` | IFD の外に置かれた値の範囲 (データの先頭から)。無ければ `null` |
 | `tagTable` | タグ番号 → `IO_Exif_Tag` |
+| `tagEntryOffsetTable` | タグ番号 → 12 バイトのエントリの位置 (データの先頭から)。`dump()` の 16 進ダンプで使う |
 
 | メソッド | 内容 |
 |---|---|
-| `dump($opts)` | IFD を表示する。`$opts['indent']` が必要 (`IO_Exif::dump()` が入れる) |
+| `dump($opts)` | IFD を表示する。`$opts['indent']` が必要 (`IO_Exif::dump()` が入れる)。16 進ダンプは `$opts['hexdump']` と、`IO_Exif::dump()` が入れる `$opts['hexdumpBit']` (元のデータを入れた `IO_Bit`) があるときだけ出す |
 | `IO_Exif_IFD::getIFDNameTable()` | IFD へのポインタのタグ → IFD 名 (`0x8769 => 'Exif'`, `0x8825 => 'GPSInfo'`, `0xA005 => 'Interoperability'`) |
 | `IO_Exif_IFD::Factory($bit, $baseOffset, $ifdName, $parentOffsets = [])` | IFD とその先の IFD を読み、IFD 名 → `IO_Exif_IFD` の配列を返す (`parse()` の中で使う) |
 | `makeTagTable($bit, $baseOffset, $parentOffsets = [])` | タグの表を読む (`Factory()` の中で使う) |

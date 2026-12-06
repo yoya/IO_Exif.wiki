@@ -34,6 +34,45 @@ IFD:Exif
 
 `-f` には `Exif\0\0` で始まるファイルを渡します。JPEG は読めません。
 
+`-h` を付けると、元のバイト列を 16 進ダンプで添えます。先頭にヘッダの行とその 14 バイト、`TagTable:` の行の後に IFD 本体 (個数・エントリ・次の IFD の位置)、各タグの行の後にそのエントリの 12 バイトと、IFD の外の値のバイト列が出ます。下は `tests/data/all-ii.exif` (テストで使う合成データ) です。
+
+```
+% php sample/exifdump.php -n -h -f tests/data/all-ii.exif
+Header: Exif ByteOrder:II(LittleEndian) TIFFVersion:0x002A 0thIFDOffset:8
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x00000000  45 78 69 66 00 00 49 49  2a 00 08 00 00 00        Exif  II*     
+IFD:0th
+    BaseOffset:14 BaseSize:278
+    ExtendOffset:296 ExtendSize:126
+    TagTable:(count=23)
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x00000000                                             17 00                  
+0x00000010  0e 01 02 00 0f 00 00 00  22 01 00 00 0f 01 02 00          "       
+(omit)
+0x00000120  00 00 00 00 5e 03 00 00                              ^   
+        0x010E(ImageDescription): Type:ASCII Count:15 Offset:290 Data:synthetic exif 
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x00000010  0e 01 02 00 0f 00 00 00  22 01 00 00                      "   
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x00000120                           73 79 6e 74 68 65 74 69          syntheti
+0x00000130  63 20 65 78 69 66 00                              c exif 
+(omit)
+```
+
+タグの `Offset:290` は TIFF ヘッダからの位置なので、ダンプの上では 6 を足した 0x128 (296) から値が並びます。
+
+## exifrebuild.php
+
+parse して `build()` した結果を標準出力に書き出します (`-f -` で標準入力)。`tests/data` のファイルは同じバイト列に戻ります。読めないデータや書き出せないものがあると、メッセージを標準エラーに出して終了コード 1 で終わります。
+
+```
+% php sample/exifrebuild.php -f tests/data/all-mm.exif > out.exif
+% cmp tests/data/all-mm.exif out.exif && echo same
+same
+% php sample/exifrebuild.php -f tests/data/truncated.exif > out.exif
+getData: 67 < 296 + 15
+```
+
 ## 値を読む
 
 ```php

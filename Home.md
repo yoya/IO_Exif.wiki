@@ -30,8 +30,8 @@ Composer を使わない場合は、IO_Exif と IO_Bit のディレクトリを 
 - `Exif\0\0` で始まるデータを読み、IFD (0th, 1th, Exif, GPSInfo, Interoperability) とタグを取り出す
 - TIFF 6.0 の型 (BYTE, ASCII, SHORT, LONG, RATIONAL, SBYTE, UNDEFINED, SSHORT, SLONG, SRATIONAL, FLOAT, DOUBLE) を値に直す。バイトオーダーは MM (ビッグエンディアン) と II (リトルエンディアン)
 - タグ名の表 (TIFF・Exif・GPS)
-- 構造のダンプ (`sample/exifdump.php`)
-- 書き出し (`build()`): 値の書き換え、IFD の削除、サムネイルとストリップの引き継ぎ
+- 構造のダンプ (`sample/exifdump.php`。`-h` でヘッダ、IFD、タグのエントリと値のバイト列の 16 進ダンプ付き)
+- 書き出し (`build()`): 値の書き換え、IFD の削除、サムネイルとストリップの引き継ぎ (`sample/exifrebuild.php`)
 
 JPEG ファイルはそのまま渡せません。APP1 の中身を切り出して渡します ([[利用方|Usage]] に例があります)。
 
@@ -40,7 +40,7 @@ JPEG ファイルはそのまま渡せません。APP1 の中身を切り出し�
 | ページ | 内容 |
 |---|---|
 | [設計](https://github.com/yoya/IO_Exif/wiki/Design) | クラスの構成、IFD とタグの持ち方、parse / build の流れ、位置の基準、既知の制限 |
-| [利用方](https://github.com/yoya/IO_Exif/wiki/Usage) | exifdump.php、値を読む・JPEG から読む・書き換えて書き出す・サムネイルを取り出すコード例 |
+| [利用方](https://github.com/yoya/IO_Exif/wiki/Usage) | exifdump.php (`-h` の 16 進ダンプ)、exifrebuild.php、値を読む・JPEG から読む・書き換えて書き出す・サムネイルを取り出すコード例 |
 | [機能](https://github.com/yoya/IO_Exif/wiki/API) | クラスごとのプロパティとメソッドの一覧 |
 | [Exif 形式](https://github.com/yoya/IO_Exif/wiki/Format) | Exif の構造の解説 (入門から実務まで、図付き) |
 

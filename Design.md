@@ -89,14 +89,20 @@ IFD へのポインタが自分か祖先の IFD を指していると、`IFD loo
 `dump()` は IFD ごとに位置と大きさ、タグの一覧を表示します。`['name' => true]` でタグ名を付けます。
 ASCII と UNDEFINED はバイト列をそのまま出し (NUL や制御文字も含む)、RATIONAL は `分子/分母=値` (分母が 0 なら `=値` は出さない) と表示します。
 
+`['hexdump' => true]` (exifdump.php の `-h`) では、元のデータのバイト列を IO_TIFF と同じ形の 16 進ダンプで添えます。
+
+- 先頭に `Header: Exif ByteOrder:... TIFFVersion:... 0thIFDOffset:...` の行と、その 14 バイト (`Exif\0\0` と TIFF ヘッダ)
+- 各 IFD の `TagTable:` の行の後に、IFD 本体 (個数 2 バイト、エントリ 12 バイト × 個数、次の IFD の位置 4 バイト)
+- 各タグの行の後に、そのエントリの 12 バイト (位置は `tagEntryOffsetTable`)。値が IFD の外にあれば、その値のバイト列も (IFD へのポインタは除く。指す先は IFD として出る)
+
 # 既知の制限
 
 - JPEG ファイルはそのまま渡せない。APP1 の中身 (`Exif\0\0` から) を切り出して渡す。
 - 型は 1〜12。それ以外 (IFD 型 13、Exif 3.0 の UTF-8 型 129 など) のタグがあると例外になり、全体を読めない。
 - IFD1 の後に続く IFD と、SubIFDs (0x014A) が指す IFD は読まない。
 - タグ名の表は TIFF・Exif・GPS で 1 つなので、Interoperability の IFD のタグ (0x0001, 0x0002) には GPS の名前 (`GPSLatitudeRef` など) が付く。
-- `build()` は元のバイト列をそのまま再現するのではなく、配置を詰め直す (隙間は無くなり、オフセットは変わる)。
+- `build()` は元のバイト列をそのまま再現するのではなく、配置を詰め直す (隙間は無くなり、オフセットは変わる)。build と同じ並べ方 (各 IFD のタグは番号順で、その直後に IFD の外の値。最後に画像データ。2 バイト境界で隙間無し) の入力なら、手を加えない build は入力と同じバイト列になる (`tests/data` の合成データはどれもそう)。
   - MakerNote はバイト列のまま別の位置へ移るので、TIFF ヘッダからのオフセットを中に持つ形式の MakerNote は、中のオフセットが合わなくなる。
   - 次のものは書き出せず例外になる: 読んでいない IFD を指すポインタ (SubIFDs など)、IFD1 の後に続く IFD、FreeOffsets、旧 JPEG の表 (JPEGQTables など)、ExtraCameraProfiles、データの外を指すオフセット。
   - IFD0 は消せない (`addIFDRemoveList('0th')` は build で例外)。
-- `exifdump.php` の `-h` と `-v` は受け付けるが、出力は変わらない。
+- `exifdump.php` の `-v` は受け付けるが、出力は変わらない。
