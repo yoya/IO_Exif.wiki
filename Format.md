@@ -320,6 +320,22 @@ Exif を読み書きするプログラムでは、次の点に気を付けます
 
 そのほかの制限は [[設計|Design]] の「既知の制限」にあります。
 
+## JPEG サムネイルと非圧縮サムネイルで変わる参照先
+
+`all-mm.exif` の IFD1 は JPEG サムネイルを持つ。`JPEGInterchangeFormat` が指す位置から `JPEGInterchangeFormatLength` バイト取り出せば 1 本の符号列になる。もう一つの `strips-mm.exif` は同じビッグエンディアンでも、非圧縮 RGB を 2 本の strip に分けている。こちらは `StripOffsets[i]` と `StripByteCounts[i]` を対にしてたどる。
+
+後者の StripOffsets は SHORT 2 個。classic TIFF の IFD エントリではちょうど 4 バイトに収まり、値欄に 2 個の位置が直接入る。ここを LONG 1 個の「配列へのポインタ」と読むと全く違う場所に飛ぶ。いずれの画像位置も Exif 識別子の後の TIFF ヘッダが基準。
+
+```mermaid
+flowchart TD
+A["IFD1 の圧縮方式"] -->|JPEG| B["開始位置と長さ"]
+A -->|非圧縮| C["StripOffsets の各値"]
+C --> D["同じ添字の StripByteCounts"]
+D --> E["2 本の RGB strip"]
+```
+
+[テストデータ生成コード](https://github.com/yoya/IO_Exif/blob/master/tests/data/make.php) · [テストの期待値](https://github.com/yoya/IO_Exif/blob/master/tests/run.php)
+
 ## 仕様
 
 - [CIPA DC-008 (Exif)](https://www.cipa.jp/e/std/std-sec.html) (CIPA の規格の一覧。JEITA CP-3451 と同じ内容)
