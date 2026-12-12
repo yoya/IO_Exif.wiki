@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" font-family="sans-serif" font-size="12">
+  <rect width="780" height="300" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">Flash (0x9209, SHORT) の下位 7 ビット</text>
+  <g stroke="#333">
+    <rect x="20" y="50" width="90" height="40" fill="#f4f4f4"/>
+    <rect x="110" y="50" width="90" height="40" fill="#ffe2e2"/>
+    <rect x="200" y="50" width="90" height="40" fill="#e8f5e0"/>
+    <rect x="290" y="50" width="180" height="40" fill="#cfe3ff"/>
+    <rect x="470" y="50" width="180" height="40" fill="#fff6cc"/>
+    <rect x="650" y="50" width="90" height="40" fill="#f0e0ff"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="65" y="75">7 以上</text><text x="155" y="75">6</text><text x="245" y="75">5</text><text x="380" y="75">4 3</text><text x="560" y="75">2 1</text><text x="695" y="75">0</text>
+  </g>
+  <g fill="#222" font-size="12">
+    <text x="20" y="122" font-weight="bold">ビット 0 (発光)</text><text x="20" y="140">0: 発光しなかった、1: 発光した</text>
+    <text x="20" y="172" font-weight="bold">ビット 1〜2 (反射光の検出)</text>
+    <text x="20" y="190">00: 検出機能なし、01: 予約</text><text x="20" y="206">10: 検出しなかった、11: 検出した</text>
+    <text x="400" y="122" font-weight="bold">ビット 3〜4 (発光モード)</text>
+    <text x="400" y="140">00: 不明、01: 強制発光</text><text x="400" y="156">10: 発光禁止、11: オート</text>
+    <text x="400" y="188" font-weight="bold">ビット 5 (フラッシュの機能)</text><text x="400" y="206">0: ある、1: ない</text>
+    <text x="400" y="238" font-weight="bold">ビット 6 (赤目軽減)</text><text x="400" y="256">0: なし・不明、1: 対応</text>
+    <text x="20" y="246" font-size="11" fill="#555">例: 0x0019 = ビット 0, 3, 4 が 1 = オートで発光</text>
+    <text x="20" y="262" font-size="11" fill="#555">ビット 5 は「ない」が 1 の負論理</text>
+  </g>
+  <text x="20" y="290" font-size="11" fill="#555">出典: Exif 2.32 の Figure 16 と Flash の説明</text>
+</svg>
