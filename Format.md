@@ -47,11 +47,11 @@ JPEG では、SOI の直後の APP1 に、識別子 `Exif\0\0` と、TIFF と同
 
 ![JPEG の中の Exif の全体像](https://raw.githubusercontent.com/wiki/yoya/IO_Exif/images/exif-overview.svg)
 
-1. **TIFF ヘッダ**: バイト順と、最初の IFD の位置。
-2. **IFD0**: 主画像の情報 (機種、向き、解像度など)。Exif IFD と GPS IFD の位置もここに入る。
-3. **Exif IFD**: 撮影の情報 (日時、露出、レンズなど)。
-4. **GPS IFD**: 位置の情報。
-5. **IFD1**: サムネイルの情報。サムネイルの JPEG もこの APP1 の中に入る。
+1. TIFF ヘッダ: バイト順と、最初の IFD の位置。
+2. IFD0: 主画像の情報 (機種、向き、解像度など)。Exif IFD と GPS IFD の位置もここに入る。
+3. Exif IFD: 撮影の情報 (日時、露出、レンズなど)。
+4. GPS IFD: 位置の情報。
+5. IFD1: サムネイルの情報。サムネイルの JPEG もこの APP1 の中に入る。
 
 IFD (Image File Directory) は「タグ番号と値」の表です。
 
@@ -285,20 +285,20 @@ IO_Exif の `build()` は配置を詰め直すので、この形の MakerNote �
 
 ## よくある落とし穴
 
-- **向き**: Orientation を見ないで表示すると、縦の写真が横に見えます。逆に、画素を回転させたのに Orientation を 1 に戻さないと、二重に回ります。
-- **日時**: DateTime などはタイムゾーンを持ちません。Exif 2.31 から OffsetTime 系のタグで時差を書けます。
-- **ASCII の型**: 規格では 7 ビット ASCII ですが、UTF-8 や Shift_JIS の文字列が入っていることがあります。Exif 3.0 では UTF-8 の型 (129) ができました。
-- **サムネイルの食い違い**: 画像を編集しても、サムネイルは古いまま残ることがあります。
-- **Interoperability IFD のタグ番号**: 0x0001 (InteroperabilityIndex, `R98` など) は GPS IFD の 0x0001 (GPSLatitudeRef) と同じ番号です。どの IFD のタグかで意味が変わります。IO_Exif のタグ名の表は 1 つなので、Interoperability IFD のタグにも GPS の名前が付きます。
+- 向き: Orientation を見ないで表示すると、縦の写真が横に見えます。逆に、画素を回転させたのに Orientation を 1 に戻さないと、二重に回ります。
+- 日時: DateTime などはタイムゾーンを持ちません。Exif 2.31 から OffsetTime 系のタグで時差を書けます。
+- ASCII の型: 規格では 7 ビット ASCII ですが、UTF-8 や Shift_JIS の文字列が入っていることがあります。Exif 3.0 では UTF-8 の型 (129) ができました。
+- サムネイルの食い違い: 画像を編集しても、サムネイルは古いまま残ることがあります。
+- Interoperability IFD のタグ番号: 0x0001 (InteroperabilityIndex, `R98` など) は GPS IFD の 0x0001 (GPSLatitudeRef) と同じ番号です。どの IFD のタグかで意味が変わります。IO_Exif のタグ名の表は 1 つなので、Interoperability IFD のタグにも GPS の名前が付きます。
 
 ## 安全
 
 Exif を読み書きするプログラムでは、次の点に気を付けます。
 
-- **位置情報**: GPS IFD には撮影場所が入ります。本体のシリアル番号 (BodySerialNumber) や所有者名が入っていることもあります。公開する前に消すかを考えます。
-- **古いサムネイル**: 切り抜いたり塗りつぶしたりした画像でも、サムネイルに元の画像が残っていることがあります。
-- **位置と個数の検査**: 値の位置や「型の大きさ × 個数」が APP1 の範囲を越えないか、掛け算があふれないかを確かめます。
-- **IFD のループ**: ポインタが自分や親の IFD を指していると、たどり続けてしまいます。たどった IFD を覚えておきます (IO_Exif は例外を投げます)。
+- 位置情報: GPS IFD には撮影場所が入ります。本体のシリアル番号 (BodySerialNumber) や所有者名が入っていることもあります。公開する前に消すかを考えます。
+- 古いサムネイル: 切り抜いたり塗りつぶしたりした画像でも、サムネイルに元の画像が残っていることがあります。
+- 位置と個数の検査: 値の位置や「型の大きさ × 個数」が APP1 の範囲を越えないか、掛け算があふれないかを確かめます。
+- IFD のループ: ポインタが自分や親の IFD を指していると、たどり続けてしまいます。たどった IFD を覚えておきます (IO_Exif は例外を投げます)。
 
 ## 道具
 
@@ -322,9 +322,9 @@ Exif を読み書きするプログラムでは、次の点に気を付けます
 
 ## JPEG サムネイルと非圧縮サムネイルで変わる参照先
 
-`all-mm.exif` の IFD1 は JPEG サムネイルを持つ。`JPEGInterchangeFormat` が指す位置から `JPEGInterchangeFormatLength` バイト取り出せば 1 本の符号列になる。もう一つの `strips-mm.exif` は同じビッグエンディアンでも、非圧縮 RGB を 2 本の strip に分けている。こちらは `StripOffsets[i]` と `StripByteCounts[i]` を対にしてたどる。
+`all-mm.exif` の IFD1 は JPEG サムネイルを持ちます。`JPEGInterchangeFormat` が指す位置から `JPEGInterchangeFormatLength` バイト取り出すと、1 本の JPEG のビットストリームになります。もう一つの `strips-mm.exif` は同じビッグエンディアンで、非圧縮 RGB を 2 本のストリップに分けています。こちらは `StripOffsets[i]` と `StripByteCounts[i]` を対にしてたどります。
 
-後者の StripOffsets は SHORT 2 個。classic TIFF の IFD エントリではちょうど 4 バイトに収まり、値欄に 2 個の位置が直接入る。ここを LONG 1 個の「配列へのポインタ」と読むと全く違う場所に飛ぶ。いずれの画像位置も Exif 識別子の後の TIFF ヘッダが基準。
+後者の StripOffsets は SHORT 2 個です。ちょうど 4 バイトに収まるので、値欄に 2 個の位置が直接入ります。ここを LONG 1 個の「配列へのオフセット」と読むと、まったく違う場所へ飛びます。どちらの画像の位置も、Exif 識別子の後の TIFF ヘッダから数えます。
 
 ```mermaid
 flowchart TD
