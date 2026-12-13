@@ -28,7 +28,7 @@ Composer を使わない場合は、IO_Exif と IO_Bit のディレクトリを 
 ## できること
 
 - `Exif\0\0` で始まるデータを読み、IFD (0th, 1th, Exif, GPSInfo, Interoperability) とタグを取り出す
-- TIFF 6.0 の型 (BYTE, ASCII, SHORT, LONG, RATIONAL, SBYTE, UNDEFINED, SSHORT, SLONG, SRATIONAL, FLOAT, DOUBLE) を値に直す。バイトオーダーは MM (ビッグエンディアン) と II (リトルエンディアン)
+- TIFF 6.0 の型 (BYTE, ASCII, SHORT, LONG, RATIONAL, SBYTE, UNDEFINED, SSHORT, SLONG, SRATIONAL, FLOAT, DOUBLE) を値に直す。Exif 3.0 の UTF-8 (129) はバイト列のまま扱う。バイトオーダーは MM (ビッグエンディアン) と II (リトルエンディアン)
 - タグ名の表 (TIFF・Exif・GPS)
 - 構造のダンプ (`sample/exifdump.php`。`-h` でヘッダ、IFD、タグのエントリと値のバイト列の 16 進ダンプ付き)
 - 書き出し (`build()`): 値の書き換え、IFD の削除、サムネイルとストリップの引き継ぎ (`sample/exifrebuild.php`)

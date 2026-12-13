@@ -169,7 +169,7 @@ IFD:
 | 7 | UNDEFINED | 1 | 意味はタグごとに決まる | バイト列 |
 | 9 | SLONG | 4 | 符号付き 32 ビット | 数の配列 |
 | 10 | SRATIONAL | 8 | SLONG の分子と分母 | `[分子, 分母]` の配列 |
-| 129 | UTF-8 | 1 | UTF-8 の文字列 (Exif 3.0) | 読めない (例外) |
+| 129 | UTF-8 | 1 | UTF-8 の文字列 (Exif 3.0) | バイト列 (NUL を含む。文字コードは確かめない) |
 
 Exif 2.31 が使う型は上の 1〜10 の 8 種類です。TIFF 6.0 にはほかに 6 (SBYTE), 8 (SSHORT), 11 (FLOAT), 12 (DOUBLE) があり、IO_Exif はこれも読みます。
 
@@ -537,7 +537,7 @@ IO_Exif の `build()` は配置を詰め直すので、この形の MakerNote �
 - CIPA が配る 2.32 の英訳 (DC-X008-Translation-2019) は、改訂日が `x-month, 2019`、合成画像の 3 タグの番号が `xxxxx` のままです。
 - CIPA の「About Exif 3.0」は 2.31 を 2018 年としていますが、2.32 の Revision History では 2016 年 7 月です。このページは後者に従っています。
 - 2.2 で GPS のタグが増え、3.0 では GPSAltitudeRef の定義の誤りを直し、GPSMeasureMode を GPS 以外の GNSS にも使えるようにしました (CIPA の 3.0 の概要)。
-- exiftool は型 129 を `utf8` として読み書きします。IO_Exif は 129 を知らないので例外を投げます。
+- exiftool は型 129 を `utf8` として読み書きします。IO_Exif は 129 をバイト列のまま読み書きし、文字コードの検証や変換はしません。
 - IO_Exif のタグ名の表には、2.31 の OffsetTime 系 (0x9010〜0x9012) と気温などの 6 タグ、GPS の 0x0015 (GPSDestLongitudeRef) と 0x0016 (GPSDestLongitude)、2.32 と 3.0 のタグが入っていません。`-n` では `(Unknown)` と出ますが、値は読めます。
 
 ## 脆弱性の例
@@ -568,8 +568,8 @@ Exif を読み書きするプログラムでは、次の点に気を付けます
 
 ## IO_Exif でどこまで読めるか
 
-- IFD0, IFD1, Exif, GPS, Interoperability の IFD と、型 1〜12 のタグを読みます。
-- 型 13 以上 (Exif 3.0 の UTF-8 など) があると例外になり、全体を読めません。
+- IFD0, IFD1, Exif, GPS, Interoperability の IFD と、型 1〜12 と 129 (Exif 3.0 の UTF-8) のタグを読みます。
+- それ以外の型 (IFD 型 13 など) があると例外になり、全体を読めません。
 - IFD1 の後の IFD と、SubIFDs (0x014A) が指す IFD は読みません。MakerNote はバイト列のままです。
 - `build()` で書き戻せますが、配置は詰め直されます。
 

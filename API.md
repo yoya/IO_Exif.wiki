@@ -50,7 +50,7 @@
 
 | プロパティ | 内容 |
 |---|---|
-| `type` | 型の番号 (1〜12) |
+| `type` | 型の番号 (1〜12、129) |
 | `count` | 個数 |
 | `offset` | 値の位置 (TIFF ヘッダから)、または IFD へのポインタ。無ければ `null` |
 | `data` | 値 ([設計](https://github.com/yoya/IO_Exif/wiki/Design) の「IO_Exif_Tag」) |
