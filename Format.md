@@ -310,9 +310,9 @@ Exif IFD (2.32 の表 7、表 8 と、3.0 で足されたタグ):
 | E. 関連ファイル | 0xA004 | 40964 | RelatedSoundFile | ASCII | 13 | 音声ファイルの名前 (8 文字 + `.` + 3 文字) | 名前あり |
 | F. 日時 | 0x9003 | 36867 | DateTimeOriginal | ASCII | 20 | 撮影日時 | 名前あり |
 |  | 0x9004 | 36868 | DateTimeDigitized | ASCII | 20 | デジタル化した日時 | 名前あり |
-|  | 0x9010 | 36880 | OffsetTime | ASCII | 7 | DateTime の UTC からの時差 (2.31) | `(Unknown)` |
-|  | 0x9011 | 36881 | OffsetTimeOriginal | ASCII | 7 | DateTimeOriginal の時差 (2.31) | `(Unknown)` |
-|  | 0x9012 | 36882 | OffsetTimeDigitized | ASCII | 7 | DateTimeDigitized の時差 (2.31) | `(Unknown)` |
+|  | 0x9010 | 36880 | OffsetTime | ASCII | 7 | DateTime の UTC からの時差 (2.31) | 名前あり |
+|  | 0x9011 | 36881 | OffsetTimeOriginal | ASCII | 7 | DateTimeOriginal の時差 (2.31) | 名前あり |
+|  | 0x9012 | 36882 | OffsetTimeDigitized | ASCII | 7 | DateTimeDigitized の時差 (2.31) | 名前あり |
 |  | 0x9290 | 37520 | SubSecTime | ASCII | 任意 | DateTime の秒未満 | 名前あり |
 |  | 0x9291 | 37521 | SubSecTimeOriginal | ASCII | 任意 | DateTimeOriginal の秒未満 | 名前あり |
 |  | 0x9292 | 37522 | SubSecTimeDigitized | ASCII | 任意 | DateTimeDigitized の秒未満 | 名前あり |
@@ -362,15 +362,15 @@ Exif IFD (2.32 の表 7、表 8 と、3.0 で足されたタグ):
 |  | 0xA40A | 41994 | Sharpness | SHORT | 1 | シャープネス | 名前あり |
 |  | 0xA40B | 41995 | DeviceSettingDescription | UNDEFINED | 任意 | 機器の設定 | 名前あり |
 |  | 0xA40C | 41996 | SubjectDistanceRange | SHORT | 1 | 被写体距離の範囲 | 名前あり |
-|  | 0xA460 | 42080 | CompositeImage | SHORT | 1 | 合成画像かどうか (2.32) | `(Unknown)` |
-|  | 0xA461 | 42081 | SourceImageNumberOfCompositeImage | SHORT | 2 | 合成に使った画像の数 (2.32) | `(Unknown)` |
-|  | 0xA462 | 42082 | SourceExposureTimesOfCompositeImage | UNDEFINED | 任意 | 合成に使った画像の露出時間 (2.32) | `(Unknown)` |
-| G2. 撮影時の状況 | 0x9400 | 37888 | Temperature | SRATIONAL | 1 | 気温 (℃)。分母 0xFFFFFFFF は不明 (2.31) | `(Unknown)` |
-|  | 0x9401 | 37889 | Humidity | RATIONAL | 1 | 湿度 (%) (2.31) | `(Unknown)` |
-|  | 0x9402 | 37890 | Pressure | RATIONAL | 1 | 気圧・水圧 (hPa) (2.31) | `(Unknown)` |
-|  | 0x9403 | 37891 | WaterDepth | SRATIONAL | 1 | 水深 (m)。負なら水面からの高さ (2.31) | `(Unknown)` |
-|  | 0x9404 | 37892 | Acceleration | RATIONAL | 1 | 加速度 (2.31) | `(Unknown)` |
-|  | 0x9405 | 37893 | CameraElevationAngle | SRATIONAL | 1 | カメラの仰角 (2.31) | `(Unknown)` |
+|  | 0xA460 | 42080 | CompositeImage | SHORT | 1 | 合成画像かどうか (2.32) | 名前あり |
+|  | 0xA461 | 42081 | SourceImageNumberOfCompositeImage | SHORT | 2 | 合成に使った画像の数 (2.32) | 名前あり |
+|  | 0xA462 | 42082 | SourceExposureTimesOfCompositeImage | UNDEFINED | 任意 | 合成に使った画像の露出時間 (2.32) | 名前あり |
+| G2. 撮影時の状況 | 0x9400 | 37888 | Temperature | SRATIONAL | 1 | 気温 (℃)。分母 0xFFFFFFFF は不明 (2.31) | 名前あり |
+|  | 0x9401 | 37889 | Humidity | RATIONAL | 1 | 湿度 (%) (2.31) | 名前あり |
+|  | 0x9402 | 37890 | Pressure | RATIONAL | 1 | 気圧・水圧 (hPa) (2.31) | 名前あり |
+|  | 0x9403 | 37891 | WaterDepth | SRATIONAL | 1 | 水深 (m)。負なら水面からの高さ (2.31) | 名前あり |
+|  | 0x9404 | 37892 | Acceleration | RATIONAL | 1 | 加速度 (2.31) | 名前あり |
+|  | 0x9405 | 37893 | CameraElevationAngle | SRATIONAL | 1 | カメラの仰角 (2.31) | 名前あり |
 | H. その他 | 0xA420 | 42016 | ImageUniqueID | ASCII | 33 | 画像の一意な ID (128 ビットを 16 進の 32 文字で) | 名前あり |
 |  | 0xA430 | 42032 | CameraOwnerName | ASCII | 任意 | カメラの持ち主 | 名前あり |
 |  | 0xA431 | 42033 | BodySerialNumber | ASCII | 任意 | 本体のシリアル番号 | 名前あり |
@@ -378,13 +378,13 @@ Exif IFD (2.32 の表 7、表 8 と、3.0 で足されたタグ):
 |  | 0xA433 | 42035 | LensMake | ASCII | 任意 | レンズのメーカー | 名前あり |
 |  | 0xA434 | 42036 | LensModel | ASCII | 任意 | レンズの型番 | 名前あり |
 |  | 0xA435 | 42037 | LensSerialNumber | ASCII | 任意 | レンズのシリアル番号 | 名前あり |
-| 3.0 で追加 | 0xA436 | 42038 | ImageTitle | — | — | 画像の題 | `(Unknown)` |
-|  | 0xA437 | 42039 | Photographer | — | — | 撮影者 | `(Unknown)` |
-|  | 0xA438 | 42040 | ImageEditor | — | — | 編集者 | `(Unknown)` |
-|  | 0xA439 | 42041 | CameraFirmware | — | — | カメラのファームウェア | `(Unknown)` |
-|  | 0xA43A | 42042 | RAWDevelopingSoftware | — | — | RAW 現像のソフト | `(Unknown)` |
-|  | 0xA43B | 42043 | ImageEditingSoftware | — | — | 画像編集のソフト | `(Unknown)` |
-|  | 0xA43C | 42044 | MetadataEditingSoftware | — | — | メタデータ編集のソフト | `(Unknown)` |
+| 3.0 で追加 | 0xA436 | 42038 | ImageTitle | — | — | 画像の題 | 名前あり |
+|  | 0xA437 | 42039 | Photographer | — | — | 撮影者 | 名前あり |
+|  | 0xA438 | 42040 | ImageEditor | — | — | 編集者 | 名前あり |
+|  | 0xA439 | 42041 | CameraFirmware | — | — | カメラのファームウェア | 名前あり |
+|  | 0xA43A | 42042 | RAWDevelopingSoftware | — | — | RAW 現像のソフト | 名前あり |
+|  | 0xA43B | 42043 | ImageEditingSoftware | — | — | 画像編集のソフト | 名前あり |
+|  | 0xA43C | 42044 | MetadataEditingSoftware | — | — | メタデータ編集のソフト | 名前あり |
 
 2.32 の合成画像の 3 タグと 3.0 のタグは、手元の 2.32 の英訳 (CIPA の配布物) では番号が `xxxxx` のままで、3.0 の本文は確かめていません。番号は exiftool 13.55 の `Exif.pm` によります。3.0 のタグの型と個数は確かめていません。
 
@@ -413,8 +413,8 @@ GPS IFD (2.32 の表 15):
 | 0x0012 | GPSMapDatum | ASCII | 任意 | 測地系 | 名前あり |
 | 0x0013 | GPSDestLatitudeRef | ASCII | 2 | 目的地の緯度の南北 | 名前あり |
 | 0x0014 | GPSDestLatitude | RATIONAL | 3 | 目的地の緯度 | 名前あり |
-| 0x0015 | GPSDestLongitudeRef | ASCII | 2 | 目的地の経度の東西 | `(Unknown)` |
-| 0x0016 | GPSDestLongitude | RATIONAL | 3 | 目的地の経度 | `(Unknown)` |
+| 0x0015 | GPSDestLongitudeRef | ASCII | 2 | 目的地の経度の東西 | 名前あり |
+| 0x0016 | GPSDestLongitude | RATIONAL | 3 | 目的地の経度 | 名前あり |
 | 0x0017 | GPSDestBearingRef | ASCII | 2 | 目的地の方位の基準 | 名前あり |
 | 0x0018 | GPSDestBearing | RATIONAL | 1 | 目的地の方位 | 名前あり |
 | 0x0019 | GPSDestDistanceRef | ASCII | 2 | 目的地までの距離の単位 | 名前あり |
@@ -538,7 +538,7 @@ IO_Exif の `build()` は配置を詰め直すので、この形の MakerNote �
 - CIPA の「About Exif 3.0」は 2.31 を 2018 年としていますが、2.32 の Revision History では 2016 年 7 月です。このページは後者に従っています。
 - 2.2 で GPS のタグが増え、3.0 では GPSAltitudeRef の定義の誤りを直し、GPSMeasureMode を GPS 以外の GNSS にも使えるようにしました (CIPA の 3.0 の概要)。
 - exiftool は型 129 を `utf8` として読み書きします。IO_Exif は 129 をバイト列のまま読み書きし、文字コードの検証や変換はしません。
-- IO_Exif のタグ名の表には、2.31 の OffsetTime 系 (0x9010〜0x9012) と気温などの 6 タグ、GPS の 0x0015 (GPSDestLongitudeRef) と 0x0016 (GPSDestLongitude)、2.32 と 3.0 のタグが入っていません。`-n` では `(Unknown)` と出ますが、値は読めます。
+- IO_Exif 3.1 までは、タグ名の表に 2.31 の OffsetTime 系 (0x9010〜0x9012) と気温などの 6 タグ、GPS の 0x0015 (GPSDestLongitudeRef) と 0x0016 (GPSDestLongitude)、2.32 と 3.0 のタグが入っておらず、`-n` では `(Unknown)` と出ていました。3.2 で足しました。
 
 ## 脆弱性の例
 
@@ -569,7 +569,7 @@ Exif を読み書きするプログラムでは、次の点に気を付けます
 ## IO_Exif でどこまで読めるか
 
 - IFD0, IFD1, Exif, GPS, Interoperability の IFD と、型 1〜12 と 129 (Exif 3.0 の UTF-8) のタグを読みます。
-- それ以外の型 (IFD 型 13 など) があると例外になり、全体を読めません。
+- それ以外の型 (IFD 型 13 など) のタグは、大きさが分からないので値の欄 (4 バイト) を `raw` にそのまま持ち、`dump()` は `Type:(Unknown:型番号)` と表示します。そのタグがあると `build()` は例外になります。3.1 までは `parse()` が例外になり、全体を読めませんでした。
 - IFD1 の後の IFD と、SubIFDs (0x014A) が指す IFD は読みません。MakerNote はバイト列のままです。
 - `build()` で書き戻せますが、配置は詰め直されます。
 

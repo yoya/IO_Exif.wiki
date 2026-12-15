@@ -61,7 +61,7 @@
 | `IO_Exif_Tag::getTagNameTable()` | タグ番号 → タグ名 |
 | `IO_Exif_Tag::getTypeNameTable()` | 型の番号 → 型名 (`BYTE` など) |
 | `IO_Exif_Tag::getElementSizeTable()` | 型の番号 → 1 個のバイト数 |
-| `IO_Exif_Tag::getDataSize($type, $count)` | 値のバイト数。知らない型は例外 |
+| `IO_Exif_Tag::getDataSize($type, $count)` | 値のバイト数。知らない型は例外 (`parse()` は知らない型のタグを `raw` に持つので、ここを通らない) |
 | `IO_Exif_Tag::Factory($tagType, $tagCount, $tagOffset, $tagData, $byteOrder)` | タグを作る。`$tagData` (値のバイト列) を `data` に直す |
 | `buildData($byteOrder)` | `data` を値のバイト列にする (詰め物なし) |
 | `dump($opts)` | 型・個数・位置・値を 1 行で表示する |
